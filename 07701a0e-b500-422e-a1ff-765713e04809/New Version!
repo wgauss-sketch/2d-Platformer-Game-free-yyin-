@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skybound</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" width="960" height="540" aria-label="Skybound platform game"></canvas>
+
+      <section id="studioBumper" class="studio-bumper" aria-label="Opening cutscene">
+        <div class="studio-stage">
+          <div class="studio-stickman" aria-hidden="true">
+            <span class="stickman-head"></span>
+            <span class="stickman-body"></span>
+            <span class="stickman-arm stickman-arm-left"></span>
+            <span class="stickman-arm stickman-arm-right"></span>
+            <span class="stickman-leg stickman-leg-left"></span>
+            <span class="stickman-leg stickman-leg-right"></span>
+          </div>
+          <div class="studio-microphone" aria-hidden="true">
+            <span class="microphone-head"></span>
+            <span class="microphone-neck"></span>
+            <span class="microphone-stand"></span>
+          </div>
+          <div class="studio-bubble">
+            <p>Made by</p>
+            <strong>Unnoficial Dutch Anthem Productions!</strong>
+          </div>
+          <button id="studioSkip" class="studio-skip">Skip</button>
+        </div>
+      </section>
+
+      <section id="startScreen" class="overlay">
+        <div class="panel">
+          <p class="eyebrow">A tiny adventure</p>
+          <h1>SKYBOUND</h1>
+          <p>Collect every star. Reach the portal. Don't fall.<br />Press Esc to return to the menu.</p>
+          <button id="startButton" class="primary">Play Game</button>
+          <div class="menu-tabs" aria-label="Menu tabs">
+            <button class="menu-tab active" data-tab="play" aria-selected="true">Play</button>
+            <button class="menu-tab" data-tab="shop" aria-selected="false">Shop</button>
+            <button class="menu-tab" data-tab="servers" aria-selected="false">Servers</button>
+          </div>
+
+          <div class="menu-tab-panel" data-tab-panel="play">
+            <div class="character-heading">Choose Character</div>
+            <div id="characterSelect" class="character-select" aria-label="Choose a character">
+              <button class="character-option active" data-character="0" aria-label="Choose Nova">
+                <span class="character-preview nova"></span>
+                <strong>Nova</strong>
+              </button>
+              <button class="character-option" data-character="1" aria-label="Choose Moss">
+                <span class="character-preview moss"></span>
+                <strong>Moss</strong>
+              </button>
+              <button class="character-option" data-character="2" aria-label="Choose Bolt">
+                <span class="character-preview bolt"></span>
+                <strong>Bolt</strong>
+              </button>
+              <button class="character-option locked" data-character="3" aria-label="Ember - locked">
+                <span class="character-preview ember"></span>
+                <strong>Ember <span class="lock">🔒</span></strong>
+              </button>
+              <button class="character-option locked" data-character="4" aria-label="Luna - locked">
+                <span class="character-preview luna"></span>
+                <strong>Luna <span class="lock">🔒</span></strong>
+              </button>
+              <button class="character-option locked" data-character="5" aria-label="Pip - locked">
+                <span class="character-preview pip"></span>
+                <strong>Pip <span class="lock">🔒</span></strong>
+              </button>
+            </div>
+            <div class="level-heading">Choose Level</div>
+            <div id="levelSelect" class="level-select" aria-label="Choose a level"></div>
+          </div>
+
+          <div class="menu-tab-panel hidden" data-tab-panel="shop">
+            <div class="shop-heading">
+              <div>
+                <p class="shop-label">Star Shop</p>
+                <strong id="starBalance">0 Stars</strong>
+              </div>
+              <span class="shop-balance-star">★</span>
+            </div>
+            <div id="shopItems" class="shop-items">
+              <article class="shop-pack" data-pack="ember">
+                <span class="shop-pack-icon ember-pack">E</span>
+                <div>
+                  <strong>Ember Pack</strong>
+                  <p>Unlock Ember</p>
+                </div>
+                <button class="pack-button" data-pack-buy="ember" data-cost="12">★ 12</button>
+              </article>
+              <article class="shop-pack" data-pack="lunar">
+                <span class="shop-pack-icon lunar-pack">L</span>
+                <div>
+                  <strong>Moonlight Duo</strong>
+                  <p>Unlock Luna + Pip</p>
+                </div>
+                <button class="pack-button" data-pack-buy="lunar" data-cost="18">★ 18</button>
+              </article>
+              <article class="shop-pack" data-pack="chrome">
+                <span class="shop-pack-icon chrome-pack">C</span>
+                <div>
+                  <strong>Chrome Skin Pack</strong>
+                  <p>3 shiny character skins</p>
+                </div>
+                <button class="pack-button" data-pack-buy="chrome" data-cost="20">★ 20</button>
+              </article>
+              <article class="shop-pack" data-pack="retro">
+                <span class="shop-pack-icon retro-pack">R</span>
+                <div>
+                  <strong>Retro Skin Pack</strong>
+                  <p>3 classic character skins</p>
+                </div>
+                <button class="pack-button" data-pack-buy="retro" data-cost="16">★ 16</button>
+              </article>
+            </div>
+            <div id="skinSelect" class="skin-select" aria-label="Choose unlocked skin">
+              <button class="skin-option active" data-skin="classic">Classic</button>
+              <button class="skin-option locked" data-skin="chrome">Chrome</button>
+              <button class="skin-option locked" data-skin="retro">Retro</button>
+            </div>
+          </div>
+
+          <div class="menu-tab-panel hidden" data-tab-panel="servers">
+            <div class="server-heading">
+              <div>
+                <p class="shop-label">Game Servers</p>
+                <strong id="serverStatus">Connect to play together</strong>
+              </div>
+              <button id="leaveServer" class="server-refresh" type="button" disabled>Leave</button>
+            </div>
+            <label class="network-setting">
+              Connection
+              <select id="networkMode">
+                <option value="public">Public PeerJS (easy)</option>
+                <option value="custom">My PeerServer</option>
+              </select>
+            </label>
+            <div id="customPeerSettings" class="custom-peer-settings hidden">
+              <input id="peerHost" type="text" placeholder="PeerServer host (e.g. play.example.com)" aria-label="PeerServer host" />
+              <div>
+                <input id="peerPort" type="number" min="1" max="65535" value="9000" aria-label="PeerServer port" />
+                <input id="peerPath" type="text" value="/" placeholder="/" aria-label="PeerServer path" />
+              </div>
+              <p class="peer-help">On your server run <code>npm install -g peer</code>, then <code>peerjs --port 9000</code>. Friends must use its public host.</p>
+            </div>
+            <label class="network-setting">
+              Your name
+              <input id="playerName" type="text" maxlength="16" value="Sky Player" aria-label="Your player name" />
+            </label>
+            <form id="serverCreateForm" class="server-create">
+              <input id="serverName" type="text" maxlength="24" placeholder="Lobby name (optional)" aria-label="Lobby name" />
+              <button type="submit">Create lobby</button>
+            </form>
+            <form id="serverJoinForm" class="server-create">
+              <input id="serverCode" type="text" maxlength="40" placeholder="Enter a friend's room code" aria-label="Room code" autocomplete="off" />
+              <button type="submit">Join</button>
+            </form>
+            <div id="roomCodeDisplay" class="room-code-display hidden">
+              <span>Share this room code with friends:</span>
+              <strong id="roomCode"></strong>
+              <button id="copyRoomCode" type="button">Copy</button>
+            </div>
+            <div id="onlinePlayers" class="online-players" aria-live="polite">
+              <span class="online-empty">No one connected yet.</span>
+            </div>
+            <p class="server-note">Players connect peer-to-peer. Host this game on HTTPS so friends can join from other devices.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="cutscene" class="cutscene hidden" aria-live="polite">
+        <div class="cutscene-backdrop">
+          <div id="cutscenePortrait" class="cutscene-portrait nova"></div>
+          <div class="dialogue-box">
+            <p id="cutsceneSpeaker" class="cutscene-speaker">Nova</p>
+            <p id="cutsceneText" class="cutscene-text"></p>
+            <button id="cutsceneNext" class="cutscene-next">Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="chatPanel" class="chat-panel hidden" aria-label="In-game chat">
+        <div class="chat-heading">
+          <strong>Game Chat</strong>
+          <button id="chatClose" class="chat-close" aria-label="Close chat">&times;</button>
+        </div>
+        <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+          <p class="chat-notice">Messages are only visible in this browser.</p>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" maxlength="160" placeholder="Say something..." aria-label="Chat message" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+      <button id="chatToggle" class="chat-toggle" aria-expanded="false" aria-controls="chatPanel">Chat</button>
+
+      <div id="mobileControls" class="mobile-controls" aria-label="Mobile controls">
+        <div class="move-controls">
+          <button id="leftButton" aria-label="Move left">&#9664;</button>
+          <button id="rightButton" aria-label="Move right">&#9654;</button>
+        </div>
+        <button id="jumpButton" class="jump" aria-label="Jump">Jump</button>
+      </div>
+    </main>
+    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
